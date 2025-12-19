@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Best Wishes | Agarwal Professionals</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="best-wishes.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="topbar">
+  <img src="logo2.png" class="logo" alt="Agarwal Professionals">
+
+  <nav class="nav-links">
+    <a href="#">ABOUT</a>
+    <a href="#">COMMUNITY</a>
+    <a href="#">NEWS</a>
+    <a href="#">CONTACT</a>
+  </nav>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- PAGE -->
+<main class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Best Wishes</h1>
+      <p>Birthdays & Special Events</p>
+    </div>
+    <button class="add-btn" onclick="openAddModal()">+ Add Event</button>
+  </div>
+
+  <div class="wishes-layout">
+
+    <!-- CALENDAR -->
+    <section class="calendar-box">
+      <div class="calendar-header">
+        <button onclick="prevMonth()">‹</button>
+        <h3 id="monthYear"></h3>
+        <button onclick="nextMonth()">›</button>
+      </div>
+
+      <!-- DAYS HEADER -->
+      <div class="weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div>
+        <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+
+      <div class="calendar-grid" id="calendar"></div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="events-box">
+      <h3>🎉 Events on <span id="selectedDate">Select a date</span></h3>
+      <ul id="eventList">
+        <li>Select a date to see wishes</li>
+      </ul>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- ADD EVENT MODAL -->
+<div class="modal" id="addModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Add Event / Birthday</h3>
+      <span onclick="closeAddModal()">×</span>
+    </div>
+
+    <label>Date</label>
+    <input type="date" id="eventDate">
+
+    <label>Description</label>
+    <input type="text" id="eventText" placeholder="🎂 Rajesh Agarwal Birthday">
+
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeAddModal()">Cancel</button>
+      <button class="save" onclick="addEvent()">Save</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  © Agarwal Professionals Community
+</footer>
+
+<script src="best-wishes.js"></script>
+</body>
+</html>
