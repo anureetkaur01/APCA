@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Matrimonial Profiles | Agarwal Professionals</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="nav-left">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <img src="logo2.png" class="logo">
+  </div>
+  <button class="logout-btn" onclick="logout()">
+    <span class="material-icons">logout</span> LOGOUT
+  </button>
+</header>
+
+<div class="gap"></div>
+
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <p class="menu-title">Management</p>
+    <ul class="menu">
+      <li><a href="admin-dashboard.html"><span class="material-icons">dashboard</span>DASHBOARD</a></li>
+      <li><a href="members.html"><span class="material-icons">group</span>MEMBERS</a></li>
+      <li><a href="events.html"><span class="material-icons">event</span>EVENTS</a></li>
+      <li><a href="executives.html"><span class="material-icons">badge</span>EXECUTIVES</a></li>
+      <li><a href="jobs.html"><span class="material-icons">work</span>JOBS</a></li>
+      <li class="active"><span class="material-icons">favorite</span>MATRIMONIAL</li>
+      <li><a href="advertisements.html"><span class="material-icons">campaign</span>ADVERTISEMENTS</a></li>
+      <li><a href="newsletter.html"><span class="material-icons">mail</span>NEWSLETTER</a></li>
+      <li><a href="user-profile.html"><span class="material-icons">person</span>USER PROFILE</a></li>
+      <li class="sidebar-pattern"><img src="bg-pattern4.png"></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="page-header">
+      <h1>Matrimonial Profiles</h1>
+      <button class="action-btn" onclick="openAddModal()">+ Add new</button>
+    </div>
+
+    <!-- TABLE -->
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Gotra</th>
+          <th>DOB</th>
+          <th>Education</th>
+          <th>Profession</th>
+          <th>Place of birth</th>
+          <th>Contact</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="matTable">
+        <tr>
+          <td>Amit Agarwal</td>
+          <td>-</td>
+          <td>01-01-2000</td>
+          <td>MBA</td>
+          <td>Business Analyst</td>
+          <td>Ahmedabad</td>
+          <td>+91 98765 11111</td>
+          <td>
+            <button class="edit-btn" onclick="editRow(this)">Edit</button>
+            <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="matModal">
+  <div class="modal-card">
+
+    <div class="modal-header">
+      <h3 id="modalTitle">Edit Matrimonial Data</h3>
+      <span class="close-btn" onclick="closeModal()">×</span>
+    </div>
+
+    <label>Name</label>
+    <input id="mName">
+
+    <label>Gotra</label>
+    <input id="mGotra">
+
+    <label>DOB</label>
+    <input type="date" id="mDob">
+
+    <label>Time of birth</label>
+    <input type="time" id="mTime">
+
+    <label>Place of birth</label>
+    <input id="mPlace">
+
+    <label>Father’s name</label>
+    <input id="mFather">
+
+    <label>Education</label>
+    <input id="mEdu">
+
+    <label>Profession</label>
+    <input id="mProf">
+
+    <label>Contact</label>
+    <input id="mContact">
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+      <button class="save-btn" onclick="saveMatrimonial()">Save</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+
+<script>
+let currentRow = null;
+
+function deleteRow(btn) {
+  btn.closest("tr").remove();
+}
+
+function openAddModal() {
+  currentRow = null;
+  document.getElementById("modalTitle").innerText = "Add Matrimonial Data";
+  document.querySelectorAll("#matModal input").forEach(i => i.value = "");
+  openModal();
+}
+
+function editRow(btn) {
+  currentRow = btn.closest("tr");
+  const c = currentRow.children;
+
+  mName.value = c[0].innerText;
+  mGotra.value = c[1].innerText;
+  mDob.value = c[2].innerText;
+  mEdu.value = c[3].innerText;
+  mProf.value = c[4].innerText;
+  mPlace.value = c[5].innerText;
+  mContact.value = c[6].innerText;
+
+  document.getElementById("modalTitle").innerText = "Edit Matrimonial Data";
+  openModal();
+}
+
+function saveMatrimonial() {
+  if (!mName.value || !mContact.value) {
+    alert("Name and Contact are required");
+    return;
+  }
+
+  if (currentRow) {
+    currentRow.innerHTML = rowHTML();
+  } else {
+    const row = document.getElementById("matTable").insertRow();
+    row.innerHTML = rowHTML();
+  }
+  closeModal();
+}
+
+function rowHTML() {
+  return `
+    <td>${mName.value}</td>
+    <td>${mGotra.value}</td>
+    <td>${mDob.value}</td>
+    <td>${mEdu.value}</td>
+    <td>${mProf.value}</td>
+    <td>${mPlace.value}</td>
+    <td>${mContact.value}</td>
+    <td>
+      <button class="edit-btn" onclick="editRow(this)">Edit</button>
+      <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+    </td>
+  `;
+}
+
+function openModal() {
+  document.getElementById("matModal").style.display = "flex";
+}
+function closeModal() {
+  document.getElementById("matModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

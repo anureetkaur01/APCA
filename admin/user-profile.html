@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile | Agarwal Professionals</title>
+
+  <!-- SAME CSS & JS -->
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <script src="admin-dashboard.js"></script>
+
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOP NAVBAR (SAME) -->
+<header class="topbar">
+  <div class="nav-left">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <img src="logo2.png" class="logo" alt="Agarwal Professionals">
+  </div>
+
+  <button class="logout-btn" onclick="logout()">
+    <span class="material-icons">logout</span>
+    LOGOUT
+  </button>
+</header>
+
+<div class="gap"></div>
+
+<div class="dashboard-container">
+
+  <!-- SIDEBAR (SAME) -->
+  <aside class="sidebar">
+    <p class="menu-title">Management</p>
+
+     <ul class="menu">
+    <li><a href="admin-dashboard.html"><span class="material-icons">dashboard</span>DASHBOARD</a></li>
+    <li><a href="members.html"><span class="material-icons">group</span> MEMBERS</a></li>
+    <li><a href="events.html"><span class="material-icons">event</span> EVENTS</a></li>
+    <li><a href="executives.html"><span class="material-icons">badge</span> EXECUTIVES</a></li>
+    <li><a href="jobs.html"><span class="material-icons">work</span> JOBS</a></li>
+    <li><a href="matrimonial.html"><span class="material-icons">favorite</span> MATRIMONIAL</a></li>
+    <li><span class="material-icons">campaign</span> ADVERTISEMENTS</li>
+    <li><span class="material-icons">mail</span> NEWSLETTER</li>
+    <li class="active"><a href="user-profile.html"><span class="material-icons">person</span> USER PROFILE</a></li>
+    <li class="sidebar-pattern">
+  <img src="bg-pattern4.png" alt="Sidebar Pattern">
+</li>
+
+  </ul>
+  </aside>
+
+  <!-- CONTENT (THIS IS NEW) -->
+  <main class="content">
+
+    <h1>USER PROFILE</h1>
+    <p class="subtitle">Manage your account settings</p>
+
+    <div class="profile-section">
+
+      <!-- PROFILE INFO -->
+      <div class="box profile-box">
+        <h3>
+          <span class="material-icons icon">person</span>
+          Profile Information
+        </h3>
+
+        <label>Name:</label>
+        <input type="text" class="input-field">
+
+        <label>Email:</label>
+        <div class="input-icon">
+  <span class="material-icons">mail</span>
+  <input type="email" class="input-field">
+</div>
+
+
+        <label>Phone:</label>
+        <div class="input-icon">
+  <span class="material-icons">call</span>
+  <input type="text" class="input-field">
+</div>
+
+
+        <label>Role:</label>
+        <input type="text" class="input-field">
+
+        <button class="action-btn">Update Profile</button>
+      </div>
+
+      <!-- CHANGE PASSWORD -->
+      <div class="box profile-box">
+        <h3>
+          <span class="material-icons icon">lock</span>
+          Change Password
+        </h3>
+
+        <label>Current Password:</label>
+        <input type="password" class="input-field">
+
+        <label>New Password:</label>
+        <input type="password" class="input-field">
+
+        <label>Confirm Password:</label>
+        <input type="password" class="input-field">
+
+        <button class="action-btn">Change Password</button>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>

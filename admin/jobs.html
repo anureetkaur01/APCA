@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jobs | Agarwal Professionals</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="nav-left">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <img src="logo2.png" class="logo">
+  </div>
+  <button class="logout-btn" onclick="logout()">
+    <span class="material-icons">logout</span> LOGOUT
+  </button>
+</header>
+
+<div class="gap"></div>
+
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <p class="menu-title">Management</p>
+     <ul class="menu">
+    <li><a href="admin-dashboard.html"><span class="material-icons">dashboard</span>DASHBOARD</a></li>
+    <li><a href="members.html"><span class="material-icons">group</span> MEMBERS</a></li>
+    <li><a href="events.html"><span class="material-icons">event</span> EVENTS</a></li>
+    <li><a href="executives.html"><span class="material-icons">badge</span> EXECUTIVES</a></li>
+    <li class="active"><a href="jobs.html"><span class="material-icons">work</span> JOBS</a></li>
+    <li><a href="matrimonial.html"><span class="material-icons">favorite</span> MATRIMONIAL</a></li>
+    <li><span class="material-icons">campaign</span> ADVERTISEMENTS</li>
+    <li><span class="material-icons">mail</span> NEWSLETTER</li>
+    <li class="highlight"><a href="user-profile.html"><span class="material-icons">person</span> USER PROFILE</a></li>
+    <li class="sidebar-pattern">
+  <img src="bg-pattern4.png" alt="Sidebar Pattern">
+</li>
+
+  </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <h1>Jobs</h1>
+      <button class="action-btn" onclick="openAddJobModal()">+ Add New</button>
+    </div>
+
+    <!-- TABLE -->
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile no.</th>
+          <th>Job title</th>
+          <th>Company</th>
+          <th>Location</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="jobsTable">
+        <tr>
+          <td>Shri P.K. Bansal</td>
+          <td>pk@example.com</td>
+          <td>98259-45522</td>
+          <td>Senior Software Engineer</td>
+          <td>Tech Solutions Pvt Ltd</td>
+          <td>Ahmedabad</td>
+          <td>
+            <button class="edit-btn" onclick="editJob(this)">Edit</button>
+            <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+</div>
+
+<!-- JOB MODAL -->
+<div class="modal" id="jobModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="jobModalTitle">Edit Job details</h3>
+      <span class="close-btn" onclick="closeJobModal()">×</span>
+    </div>
+
+    <label>Name</label>
+    <input id="jName" class="input-field">
+
+    <label>Email</label>
+    <input id="jEmail" class="input-field">
+
+    <label>Mobile no.</label>
+    <input id="jPhone" class="input-field">
+
+    <label>Job title</label>
+    <input id="jTitle" class="input-field">
+
+    <label>Company</label>
+    <input id="jCompany" class="input-field">
+
+    <label>Location</label>
+    <input id="jLocation" class="input-field">
+
+    <label>Salary</label>
+    <input id="jSalary" class="input-field">
+
+    <label>Skills</label>
+    <input id="jSkills" class="input-field">
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeJobModal()">Cancel</button>
+      <button class="save-btn" onclick="saveJob()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+
+<script>
+let currentJobRow = null;
+
+function deleteRow(btn) {
+  btn.closest("tr").remove();
+}
+
+function openAddJobModal() {
+  currentJobRow = null;
+  document.getElementById("jobModalTitle").innerText = "Add New Job";
+  clearJobFields();
+  document.getElementById("jobModal").style.display = "flex";
+}
+
+function editJob(btn) {
+  currentJobRow = btn.closest("tr");
+  const cells = currentJobRow.children;
+
+  document.getElementById("jobModalTitle").innerText = "Edit Job details";
+
+  jName.value = cells[0].innerText;
+  jEmail.value = cells[1].innerText;
+  jPhone.value = cells[2].innerText;
+  jTitle.value = cells[3].innerText;
+  jCompany.value = cells[4].innerText;
+  jLocation.value = cells[5].innerText;
+
+  document.getElementById("jobModal").style.display = "flex";
+}
+
+function saveJob() {
+  const name = jName.value;
+  const email = jEmail.value;
+  const phone = jPhone.value;
+  const title = jTitle.value;
+  const company = jCompany.value;
+  const location = jLocation.value;
+
+  if (!name || !email) {
+    alert("Name and Email are required");
+    return;
+  }
+
+  if (currentJobRow) {
+    // EDIT MODE
+    currentJobRow.cells[0].innerText = name;
+    currentJobRow.cells[1].innerText = email;
+    currentJobRow.cells[2].innerText = phone;
+    currentJobRow.cells[3].innerText = title;
+    currentJobRow.cells[4].innerText = company;
+    currentJobRow.cells[5].innerText = location;
+  } else {
+    // ADD MODE
+    const table = document.getElementById("jobsTable");
+    const row = table.insertRow();
+
+    row.innerHTML = `
+      <td>${name}</td>
+      <td>${email}</td>
+      <td>${phone}</td>
+      <td>${title}</td>
+      <td>${company}</td>
+      <td>${location}</td>
+      <td>
+        <button class="edit-btn" onclick="editJob(this)">Edit</button>
+        <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+      </td>
+    `;
+  }
+
+  closeJobModal();
+}
+
+function closeJobModal() {
+  document.getElementById("jobModal").style.display = "none";
+}
+
+function clearJobFields() {
+  document.querySelectorAll("#jobModal input").forEach(i => i.value = "");
+}
+</script>
+
+</body>
+</html>

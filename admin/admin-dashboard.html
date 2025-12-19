@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Agarwal Professionals</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+<script src="admin-dashboard.js"></script>
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+  <!-- LEFT: Toggle + Logo -->
+  <div class="nav-left">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <img src="logo2.png" class="logo" alt="Agarwal Professionals">
+  </div>
+
+  <!-- RIGHT: Logout -->
+  <button class="logout-btn" onclick="logout()">
+    <span class="material-icons">logout</span>
+    LOGOUT
+  </button>
+</header>
+
+
+  <!-- GAP -->
+  <div class="gap"></div>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+  <p class="menu-title">Management</p>
+
+  <ul class="menu">
+    <li class="active"><a href="admin-dashboard.html"><span class="material-icons">dashboard</span>DASHBOARD</a></li>
+    <li><a href="members.html"><span class="material-icons">group</span> MEMBERS</a></li>
+    <li><a href="events.html"><span class="material-icons">event</span> EVENTS</a></li>
+    <li><a href="executives.html"><span class="material-icons">badge</span> EXECUTIVES</a></li>
+    <li><a href="jobs.html"><span class="material-icons">work</span> JOBS</a></li>
+    <li><a href="matrimonial.html"><span class="material-icons">favorite</span> MATRIMONIAL</a></li>
+    <li><span class="material-icons">campaign</span> ADVERTISEMENTS</li>
+    <li><span class="material-icons">mail</span> NEWSLETTER</li>
+    <li><a href="user-profile.html"><span class="material-icons">person</span> USER PROFILE</a></li>
+    <li class="sidebar-pattern">
+  <img src="bg-pattern4.png" alt="Sidebar Pattern">
+</li>
+
+  </ul>
+
+  
+</aside>
+
+
+    <!-- CONTENT -->
+   <main class="content">
+  <h1>DASHBOARD</h1>
+  <p class="subtitle">Welcome to APCA Admin Portal</p>
+
+      <!-- STATS -->
+      <div class="stats">
+
+        <div class="card">
+          <b>Total Members</b>
+          <span class="material-icons icon">group</span>
+          <p>247</p>
+        </div>
+
+        <div class="card">
+          <b>Matrimonial Profiles</b>
+          <span class="material-icons icon">favorite</span>
+          <p>9</p>
+        </div>
+
+        <div class="card">
+          <b>Upcoming Events</b>
+          <span class="material-icons icon">event</span>
+          <p>12</p>
+        </div>
+
+        <div class="card">
+          <b>Active Jobs</b>
+          <span class="material-icons icon">work</span>
+          <p>0</p>
+        </div>
+
+        <div class="card">
+          <b>Advertisements</b>
+          <span class="material-icons icon">campaign</span>
+          <p>247</p>
+        </div>
+
+        <div class="card">
+          <b>Executives</b>
+          <span class="material-icons icon">badge</span>
+          <p>16</p>
+        </div>
+
+      </div>
+
+      <!-- LOWER SECTION -->
+      <div class="lower-section">
+
+        <div class="box large">
+          <b>Recent Activities</b>
+          <span class="material-icons icon">history</span>
+        </div>
+
+        <div class="box small">
+          <b>Quick Actions</b>
+          <span class="material-icons icon">bolt</span>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

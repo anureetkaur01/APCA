@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Executives | Agarwal Professionals</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="nav-left">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <img src="logo2.png" class="logo">
+  </div>
+  <button class="logout-btn" onclick="logout()">
+    <span class="material-icons">logout</span> LOGOUT
+  </button>
+</header>
+
+<div class="gap"></div>
+
+<div class="dashboard-container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <p class="menu-title">Management</p>
+   <ul class="menu">
+    <li><a href="admin-dashboard.html"><span class="material-icons">dashboard</span>DASHBOARD</a></li>
+    <li><a href="members.html"><span class="material-icons">group</span> MEMBERS</a></li>
+    <li><a href="events.html"><span class="material-icons">event</span> EVENTS</a></li>
+    <li class="active"><a href="executives.html"><span class="material-icons">badge</span> EXECUTIVES</a></li>
+    <li><a href="jobs.html"><span class="material-icons">work</span> JOBS</a></li>
+    <li><a href="matrimonial.html"><span class="material-icons">favorite</span> MATRIMONIAL</a></li>
+    <li><span class="material-icons">campaign</span> ADVERTISEMENTS</li>
+    <li><span class="material-icons">mail</span> NEWSLETTER</li>
+    <li class="highlight"><a href="user-profile.html"><span class="material-icons">person</span> USER PROFILE</a></li>
+    <li class="sidebar-pattern">
+  <img src="bg-pattern4.png" alt="Sidebar Pattern">
+</li>
+
+  </ul>
+</aside>
+
+<!-- CONTENT -->
+<main class="content">
+
+  <div class="page-header">
+    <h1>Executives</h1>
+    <button class="action-btn" onclick="openAddExecutive()">+ Add New</button>
+  </div>
+
+  <table class="members-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Profession</th>
+        <th>Phone</th>
+        <th>Tenure</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="executiveTable">
+      <tr>
+        <td>Suresh Agarwal</td>
+        <td>President</td>
+        <td>Software Engineer</td>
+        <td>+91 9876500001</td>
+        <td>2024–2026</td>
+        <td>
+          <button class="edit-btn" onclick="editExecutive(this)">Edit</button>
+          <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+
+<!-- ADD MODAL -->
+<div class="modal" id="addExecutiveModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Add Executive</h3>
+      <span class="close-btn" onclick="closeAddExecutive()">×</span>
+    </div>
+
+    <label>Name</label><input id="aName">
+    <label>Profession</label><input id="aProfession">
+    <label>Mobile no</label><input id="aPhone">
+    <label>Position</label><input id="aPosition">
+    <label>Tenure</label>
+    <select id="aTenure">
+      <option>2012-2014</option>
+      <option>2014-2016</option>
+      <option>Current</option>
+    </select>
+    <label>Description</label><textarea id="aDesc"></textarea>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeAddExecutive()">Cancel</button>
+      <button class="save-btn" onclick="saveNewExecutive()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal" id="editExecutiveModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Edit Executive</h3>
+      <span class="close-btn" onclick="closeEditExecutive()">×</span>
+    </div>
+
+    <label>Name</label><input id="eName">
+    <label>Profession</label><input id="eProfession">
+    <label>Mobile no</label><input id="ePhone">
+    <label>Position</label><input id="ePosition">
+    <label>Tenure</label>
+    <select id="eTenure">
+      <option>2012-2014</option>
+      <option>2014-2016</option>
+      <option>Current</option>
+    </select>
+    <label>Description</label><textarea id="eDesc"></textarea>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeEditExecutive()">Cancel</button>
+      <button class="save-btn" onclick="updateExecutive()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+
+<script>
+let currentExecutiveRow = null;
+
+function deleteRow(btn) {
+  btn.closest("tr").remove();
+}
+
+/* ADD */
+function openAddExecutive() {
+  document.getElementById("addExecutiveModal").style.display = "flex";
+}
+function closeAddExecutive() {
+  document.getElementById("addExecutiveModal").style.display = "none";
+}
+function saveNewExecutive() {
+  const table = document.getElementById("executiveTable");
+  const row = table.insertRow();
+
+  row.innerHTML = `
+    <td>${aName.value}</td>
+    <td>${aPosition.value}</td>
+    <td>${aProfession.value}</td>
+    <td>${aPhone.value}</td>
+    <td>${aTenure.value}</td>
+    <td>
+      <button class="edit-btn" onclick="editExecutive(this)">Edit</button>
+      <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+    </td>
+  `;
+  closeAddExecutive();
+}
+
+/* EDIT */
+function editExecutive(btn) {
+  currentExecutiveRow = btn.closest("tr");
+  const cells = currentExecutiveRow.children;
+
+  eName.value = cells[0].innerText;
+  ePosition.value = cells[1].innerText;
+  eProfession.value = cells[2].innerText;
+  ePhone.value = cells[3].innerText;
+  eTenure.value = cells[4].innerText;
+
+  document.getElementById("editExecutiveModal").style.display = "flex";
+}
+function closeEditExecutive() {
+  document.getElementById("editExecutiveModal").style.display = "none";
+}
+function updateExecutive() {
+  const cells = currentExecutiveRow.children;
+
+  cells[0].innerText = eName.value;
+  cells[1].innerText = ePosition.value;
+  cells[2].innerText = eProfession.value;
+  cells[3].innerText = ePhone.value;
+  cells[4].innerText = eTenure.value;
+
+  closeEditExecutive();
+}
+</script>
+
+</body>
+</html>

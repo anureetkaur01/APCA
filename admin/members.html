@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Members | Agarwal Professionals</title>
+
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="topbar">
+  <div class="nav-left">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <img src="logo2.png" class="logo">
+  </div>
+
+  <button class="logout-btn" onclick="logout()">
+    <span class="material-icons">logout</span> LOGOUT
+  </button>
+</header>
+
+<div class="gap"></div>
+
+<div class="dashboard-container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <p class="menu-title">Management</p>
+   <ul class="menu">
+    <li ><a href="admin-dashboard.html"><span class="material-icons">dashboard</span>DASHBOARD</a></li>
+    <li class="active"><a href="members.html"><span class="material-icons">group</span> MEMBERS</a></li>
+    <li><a href="events.html"><span class="material-icons">event</span> EVENTS</a></li>
+    <li><a href="executives.html"><span class="material-icons">badge</span> EXECUTIVES</a></li>
+    <li><a href="jobs.html"><span class="material-icons">work</span> JOBS</a></li>
+    <li><a href="matrimonial.html"><span class="material-icons">favorite</span> MATRIMONIAL</a></li>
+    <li><span class="material-icons">campaign</span> ADVERTISEMENTS</li>
+    <li><span class="material-icons">mail</span> NEWSLETTER</li>
+    <li class="highlight"><a href="user-profile.html"><span class="material-icons">person</span> USER PROFILE</a></li>
+    <li class="sidebar-pattern">
+  <img src="bg-pattern4.png" alt="Sidebar Pattern">
+</li>
+
+  </ul>
+</aside>
+
+<!-- CONTENT -->
+<main class="content">
+
+  <div class="page-header">
+    <h1>Members</h1>
+    <button class="action-btn" onclick="openAddModal()">+ Add New</button>
+  </div>
+
+  <!-- TABLE -->
+  <table class="members-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone no</th>
+        <th>Profession</th>
+        <th>Member since</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody id="memberTable">
+      <tr>
+        <td>Rajesh Agarwal</td>
+        <td>rajesh@example.com</td>
+        <td>+91 9876543210</td>
+        <td>Software Engineer</td>
+        <td>2023-01-15</td>
+        <td class="status">Active</td>
+        <td>
+          <button class="edit-btn" onclick="editRow(this)">Edit</button>
+          <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Priya Sharma</td>
+        <td>priya@example.com</td>
+        <td>+91 9876543211</td>
+        <td>Doctor</td>
+        <td>2023-03-20</td>
+        <td class="status">Inactive</td>
+        
+
+        <td>
+          <button class="edit-btn" onclick="editRow(this)">Edit</button>
+          <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="memberModal">
+  <div class="modal-card">
+
+    <div class="modal-header">
+      <h3 id="modalTitle">Add New Member</h3>
+      <span class="close-btn" onclick="closeModal()">✕</span>
+    </div>
+
+    <label>Name</label>
+    <input id="mName" class="input-field">
+
+    <label>Email</label>
+    <input id="mEmail" class="input-field">
+
+    <label>Phone</label>
+    <input id="mPhone" class="input-field">
+
+    <label>Profession</label>
+    <input id="mProfession" class="input-field">
+
+    <label>Position</label>
+    <input id="mPosition" class="input-field">
+
+    <label>Member Since</label>
+    <input type="date" id="mSince" class="input-field">
+
+    <label>Status</label>
+    <select id="mStatus" class="input-field">
+      <option>Active</option>
+      <option>Inactive</option>
+    </select>
+<label>Address</label>
+<textarea id="mAddress" class="input-field" rows="3"></textarea>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+      <button class="save-btn" onclick="saveMember()">Save</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+
+<script>
+let currentRow = null;
+const mAddress = document.getElementById("mAddress");
+
+function openAddModal() {
+  currentRow = null;
+  modalTitle.innerText = "Add New Member";
+  memberModal.style.display = "flex";
+
+  document.querySelectorAll("#memberModal input").forEach(i => i.value = "");
+  mAddress.value = "";          // ✅ added
+  mStatus.value = "Active";
+}
+
+
+function editRow(btn) {
+  currentRow = btn.closest("tr");
+  modalTitle.innerText = "Edit Member Details";
+
+  const c = currentRow.children;
+  mName.value = c[0].innerText;
+  mEmail.value = c[1].innerText;
+  mPhone.value = c[2].innerText;
+  mProfession.value = c[3].innerText;
+  mSince.value = c[4].innerText;
+  mStatus.value = c[5].innerText;
+
+  // ✅ Load address (if exists)
+  mAddress.value = currentRow.dataset.address || "";
+
+  memberModal.style.display = "flex";
+}
+
+
+function saveMember() {
+  const table = document.getElementById("memberTable");
+
+  if (!mName.value || !mEmail.value) {
+    alert("Name and Email required");
+    return;
+  }
+currentRow.dataset.address = mAddress.value;   // ✅ added
+row.dataset.address = mAddress.value;           // ✅ added
+
+  if (currentRow) {
+  const c = currentRow.children;
+  c[0].innerText = mName.value;
+  c[1].innerText = mEmail.value;
+  c[2].innerText = mPhone.value;
+  c[3].innerText = mProfession.value;
+  c[4].innerText = mSince.value;
+  c[5].innerText = mStatus.value;
+
+  currentRow.dataset.address = mAddress.value;
+  updateStatusColor(c[5]);
+} else {
+  const row = table.insertRow();
+  row.innerHTML = `
+    <td>${mName.value}</td>
+    <td>${mEmail.value}</td>
+    <td>${mPhone.value}</td>
+    <td>${mProfession.value}</td>
+    <td>${mSince.value}</td>
+    <td class="status">${mStatus.value}</td>
+    <td>
+      <button class="edit-btn" onclick="editRow(this)">Edit</button>
+      <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+    </td>
+  `;
+  row.dataset.address = mAddress.value;
+  updateStatusColor(row.querySelector(".status"));
+}
+
+
+  closeModal();
+}
+
+function deleteRow(btn) {
+  btn.closest("tr").remove();
+}
+
+function closeModal() {
+  memberModal.style.display = "none";
+}
+
+function updateStatusColor(cell) {
+  if (cell.innerText === "Inactive") {
+    cell.style.color = "red";
+  } else {
+    cell.style.color = "green";
+  }
+}
+
+document.querySelectorAll(".status").forEach(updateStatusColor);
+</script>
+
+</body>
+</html>

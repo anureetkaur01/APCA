@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Events | Agarwal Professionals</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="nav-left">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <img src="logo2.png" class="logo">
+  </div>
+  <button class="logout-btn" onclick="logout()">
+    <span class="material-icons">logout</span> LOGOUT
+  </button>
+</header>
+
+<div class="gap"></div>
+
+<div class="dashboard-container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <p class="menu-title">Management</p>
+   <ul class="menu">
+    <li><a href="admin-dashboard.html"><span class="material-icons">dashboard</span>DASHBOARD</a></li>
+    <li><a href="members.html"><span class="material-icons">group</span> MEMBERS</a></li>
+    <li class="active"><a href="events.html"><span class="material-icons">event</span> EVENTS</a></li>
+    <li><a href="executives.html"><span class="material-icons">badge</span> EXECUTIVES</a></li>
+    <li><a href="jobs.html"><span class="material-icons">work</span> JOBS</a></li>
+    <li><a href="matrimonial.html"><span class="material-icons">favorite</span> MATRIMONIAL</a></li>
+    <li><span class="material-icons">campaign</span> ADVERTISEMENTS</li>
+    <li><span class="material-icons">mail</span> NEWSLETTER</li>
+    <li class="highlight"><a href="user-profile.html"><span class="material-icons">person</span> USER PROFILE</a></li>
+    <li class="sidebar-pattern">
+  <img src="bg-pattern4.png" alt="Sidebar Pattern">
+</li>
+
+  </ul>
+</aside>
+
+<!-- CONTENT -->
+<main class="content">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>Events</h1>
+    <button class="action-btn" onclick="openAddEventModal()">+ Add New</button>
+  </div>
+
+  <!-- TABLE -->
+  <table class="members-table">
+    <thead>
+      <tr>
+        <th>Event Title</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Location</th>
+        <th>Capacity</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="eventTable">
+      <tr>
+        <td>Annual General Meeting 2025</td>
+        <td>2025-11-15</td>
+        <td>18:00</td>
+        <td>APCA Hall, Ahmedabad</td>
+        <td>200</td>
+        <td>
+          <button class="edit-btn" onclick="editEvent(this)">Edit</button>
+          <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Diwali Celebration</td>
+        <td>2025-11-01</td>
+        <td>17:00</td>
+        <td>Community Centre</td>
+        <td>200</td>
+        <td>
+          <button class="edit-btn" onclick="editEvent(this)">Edit</button>
+          <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+
+<!-- ADD EVENT MODAL -->
+<div class="modal" id="addEventModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Add New Event</h3>
+      <span class="close-btn" onclick="closeAddEvent()">×</span>
+    </div>
+
+    <label>Event Title</label><input id="aTitle">
+    <label>Date</label><input type="date" id="aDate">
+    <label>Time</label><input type="time" id="aTime">
+    <label>Location</label><input id="aLocation">
+    <label>Capacity</label><input type="number" id="aCapacity">
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeAddEvent()">Cancel</button>
+      <button class="save-btn" onclick="saveNewEvent()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT EVENT MODAL -->
+<div class="modal" id="editEventModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Edit Event Details</h3>
+      <span class="close-btn" onclick="closeEditEvent()">×</span>
+    </div>
+
+    <label>Event Title</label><input id="eTitle">
+    <label>Date</label><input type="date" id="eDate">
+    <label>Time</label><input type="time" id="eTime">
+    <label>Location</label><input id="eLocation">
+    <label>Capacity</label><input type="number" id="eCapacity">
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeEditEvent()">Cancel</button>
+      <button class="save-btn" onclick="updateEvent()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+
+<script>
+let currentEventRow;
+
+/* COMMON */
+function deleteRow(btn) {
+  btn.closest("tr").remove();
+}
+
+/* ADD EVENT */
+function openAddEventModal() {
+  document.getElementById("addEventModal").style.display = "flex";
+  ["aTitle","aDate","aTime","aLocation","aCapacity"].forEach(id => document.getElementById(id).value = "");
+}
+function closeAddEvent() {
+  document.getElementById("addEventModal").style.display = "none";
+}
+function saveNewEvent() {
+  const t = aTitle.value;
+  if (!t) return alert("Event title required");
+
+  const row = eventTable.insertRow();
+  row.innerHTML = `
+    <td>${aTitle.value}</td>
+    <td>${aDate.value}</td>
+    <td>${aTime.value}</td>
+    <td>${aLocation.value}</td>
+    <td>${aCapacity.value}</td>
+    <td>
+      <button class="edit-btn" onclick="editEvent(this)">Edit</button>
+      <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+    </td>
+  `;
+  closeAddEvent();
+}
+
+/* EDIT EVENT */
+function editEvent(btn) {
+  currentEventRow = btn.closest("tr");
+  const c = currentEventRow.children;
+  eTitle.value = c[0].innerText;
+  eDate.value = c[1].innerText;
+  eTime.value = c[2].innerText;
+  eLocation.value = c[3].innerText;
+  eCapacity.value = c[4].innerText;
+
+  document.getElementById("editEventModal").style.display = "flex";
+}
+function closeEditEvent() {
+  document.getElementById("editEventModal").style.display = "none";
+}
+function updateEvent() {
+  const c = currentEventRow.children;
+  c[0].innerText = eTitle.value;
+  c[1].innerText = eDate.value;
+  c[2].innerText = eTime.value;
+  c[3].innerText = eLocation.value;
+  c[4].innerText = eCapacity.value;
+
+  closeEditEvent();
+}
+</script>
+
+</body>
+</html>
